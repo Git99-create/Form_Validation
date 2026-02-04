@@ -1,0 +1,87 @@
+<html>
+<head>
+<link rel="stylesheet" href="abc.css">
+</head>
+
+<body>
+<form>
+Enter Name:
+<input type="text" placeholder="Enter Name" id="n"/><br><br>
+
+Enter Age:
+<input type="number" placeholder="Age" id="a"/><br><br>
+
+Enter Email:
+<input type="text" placeholder="Email" id="e"/><br><br>
+
+Select Gender:<br><br>
+<input type="radio" name="gender" value="Male" id="M"/> Male
+<input type="radio" name="gender" value="Female" id="F"/> Female
+<br><br>
+
+Select Hobby:<br>
+<input type="checkbox" value="Singing" id="s"/>Singing
+<input type="checkbox" value="Dancing" id="d"/>Dancing
+<input type="checkbox" value="Reading" id="r"/>Reading
+<br><br>
+
+Select Subjects:
+<select multiple id="sub">
+  <option>HTML</option>
+  <option>CSS</option>
+  <option>JavaScript</option>
+  <option>MDM</option>
+</select>
+<br><br>
+
+<input type="submit" onclick="return ck()" value="SUBMIT"/>
+<input type="reset" value="RESET"/>
+</form>
+
+<div id="output"></div>
+
+<script>
+function ck(){
+var n=document.getElementById("n").value;
+var a=document.getElementById("a").value;
+var e=document.getElementById("e").value;
+var M=document.getElementById("M");
+var F=document.getElementById("F");
+var s=document.getElementById("s");
+var d=document.getElementById("d");
+var r=document.getElementById("r");
+var sub=document.getElementById("sub");
+var out=document.getElementById("output");
+
+if(n==""){ alert("Enter Name"); return false; }
+if(a<15){ alert("You are not eligible"); return false; }
+if(e.indexOf("@")==-1 || e.indexOf(".")==-1){ alert("Enter valid email"); return false; }
+if(!M.checked && !F.checked){ alert("Please select gender"); return false; }
+
+var gender = M.checked ? "Male" : "Female";
+
+var hob="";
+if(s.checked) hob+="Singing ";
+if(d.checked) hob+="Dancing ";
+if(r.checked) hob+="Reading ";
+
+var subjects="";
+for(var i=0;i<sub.options.length;i++){
+  if(sub.options[i].selected) subjects+=sub.options[i].value+" ";
+}
+
+out.style.display="block";
+out.innerHTML =
+"<h3>Submitted Details</h3>"+
+"<p><b>Name:</b> "+n+"</p>"+
+"<p><b>Age:</b> "+a+"</p>"+
+"<p><b>Email:</b> "+e+"</p>"+
+"<p><b>Gender:</b> "+gender+"</p>"+
+"<p><b>Hobby:</b> "+hob+"</p>"+
+"<p><b>Subjects:</b> "+subjects+"</p>";
+
+return false;
+}
+</script>
+</body>
+</html>
